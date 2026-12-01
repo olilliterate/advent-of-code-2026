@@ -13,6 +13,15 @@ def get_top_frequency(freq_dict):
 
     return top_freq
 
+def get_bottom_frequency(freq_dict):
+    bottom_freq = {"key": "", "occurrences": float("inf")}
+    for value,count in freq_dict.items():
+        if count < bottom_freq["occurrences"]:
+            bottom_freq["key"] = value
+            bottom_freq["occurrences"] = count
+
+    return bottom_freq
+
 def get_n_top_frequencies(freq_dict, n):
     top_n_frequency_array = []
     for i in range(n):
@@ -22,6 +31,13 @@ def get_n_top_frequencies(freq_dict, n):
     return top_n_frequency_array
 
         
+def get_n_bottom_frequencies(freq_dict, n):
+    bottom_n_frequency_array = []
+    for i in range(n):
+        bottom_freq = get_bottom_frequency(freq_dict)
+        bottom_n_frequency_array.append(bottom_freq)
+        freq_dict.pop(bottom_freq["key"])
+    return bottom_n_frequency_array
 
 with open("./id_array", "r") as file:
     content = file.read()
@@ -29,9 +45,14 @@ with open("./id_array", "r") as file:
 frequencies = get_frequency_of_array_values(content.split())
 
 top = get_n_top_frequencies(frequencies, 3)
+bottom = get_n_bottom_frequencies(frequencies, 3)
 
-multi_value = 1
+top_multi_value = 1
 for i in top:
-    multi_value = multi_value * int(i["key"])
+    top_multi_value = top_multi_value * int(i["key"])
 
-print(multi_value)
+bottom_multi_value = 1
+for i in bottom:
+    bottom_multi_value = bottom_multi_value * int(i["key"])
+
+print(top_multi_value, bottom_multi_value)
