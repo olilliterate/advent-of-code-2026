@@ -38,21 +38,3 @@ def get_n_bottom_frequencies(freq_dict, n):
         bottom_n_frequency_array.append(bottom_freq)
         freq_dict.pop(bottom_freq["key"])
     return bottom_n_frequency_array
-
-with open("./id_array", "r") as file:
-    content = file.read()
-
-frequencies = get_frequency_of_array_values(content.split())
-
-top = get_n_top_frequencies(frequencies, 3)
-bottom = get_n_bottom_frequencies(frequencies, 3)
-
-top_multi_value = 1
-for i in top:
-    top_multi_value = top_multi_value * int(i["key"])
-
-bottom_multi_value = 1
-for i in bottom:
-    bottom_multi_value = bottom_multi_value * int(i["key"])
-
-print(top_multi_value, bottom_multi_value)
