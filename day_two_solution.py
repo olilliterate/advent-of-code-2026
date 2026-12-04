@@ -33,5 +33,23 @@ print(distance)
 
 
 # Challenge two
+
+linked_list = [red, orange, yellow, green, blue, violet]
 waypoint_frequencies = frequencies.get_frequency_of_array_values(list(program))
-print(waypoint_frequencies)
+start_node = list(program)[0]
+
+distance_dictionary = red.get_distance_to_all_nodes(linked_list)
+print(waypoint_frequencies, distance_dictionary)
+for node in linked_list:
+    distance_dictionary = node.get_distance_to_all_nodes(linked_list)
+
+test_string = "r" * 118 + "v" * 200 + "b" * 123 + "g" * 269 + "y" * 0 + "o" * 287
+
+
+current_waypoint = red
+distance = 0
+for color in test_string:
+    distance_to_add, current_waypoint = traverse_linked_list.traverse_circular_linked_list(current_waypoint, end_point=color)
+    distance += distance_to_add
+
+print(distance)
